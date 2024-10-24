@@ -2,7 +2,7 @@
 * /corereload
   * Reload the plugin
 * /stuck
-  *Teleports the player to a safe place
+  * Teleports the player to a safe place
 
 ## Config.yml
 ```yaml
