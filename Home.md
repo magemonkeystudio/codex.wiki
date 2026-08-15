@@ -1,60 +1,63 @@
-## Commands
-* /corereload
-  * Reload the plugin
-* /stuck
-  * Teleports the player to a safe place
+# Codex
 
-## Config.yml
-```yaml
-core:
-  lang: en
-  command-aliases: codex,codexengine
-  prefix: Codex
+**Codex** (formerly *ProMCCore*) is the core library plugin for the MageMonkey Studio / VoidEdge
+plugin suite. It is a dependency plugin: on its own it provides a handful of utility features, but
+its main job is to give downstream plugins such as **Fabled** and **Divinity** a shared foundation —
+version compatibility, menus, hooks, an actions engine, item providers, and configuration handling.
 
-locale:
-  world-names:
-    world: World
-    world_nether: Nether
-    world_the_end: The End
+[![Discord](https://dcbadge.limes.pink/api/server/mQrkW4htUA?style=flat)](https://discord.gg/mQrkW4htUA)
 
-Features:
-  chat-enabled: true
-  scoreboards-enabled: true
+---
 
-Settings:
-  command-cooldown-message: '&4Please wait &6{time} seconds &4before using the command
-    again.'
+## For server owners
 
-bungee: false
-bungee_id: codex
+| Page | What's in it |
+|---|---|
+| **[[Installation]]** | Requirements, supported servers, optional dependencies |
+| **[[Configuration]]** | Every key in `config.yml`, explained |
+| **[[Commands]]** | The full command tree |
+| **[[Permissions]]** | Every permission node |
+| **[[Join and Interact Commands]]** | `onJoin`, `onFirstJoin`, `onInteract` |
+| **[[Chat Module]]** | Player prefixes, display names, chat channels |
+| **[[Scoreboard Module]]** | Scoreboard cycling and display |
+| **[[Localization]]** | Language files and message placeholders |
+| **[[Version Support]]** | Which Minecraft versions are supported |
 
-# Commands executed for player on login. The following placeholders are supported:
-# {player} - name of player
-onJoin: []
-onFirstJoin: []
-# An example for onJoin could be
-# onJoin:
-#  - delay: 100
-#    as: CONSOLE
-#    cmd: give {player} cookie 1
+## For developers
 
-# Commands executed when player click on block, use type of -1 to ignore type.
-# Players with 'core.oninteract.bypass' permission will be ignored.
-onInteract: []
-# An example for onInteract could be
-# onInteract:
-#  - material: CRAFTING_TABLE
-#    type: -1
-#    cancelAction: true
-#    delayedCommands:
-#      - delay: 0
-#        as: CONSOLE
-#        cmd: give {player} cookie 1
+| Page | What's in it |
+|---|---|
+| **[[Developer Getting Started]]** | Maven coordinates, extending `CodexPlugin` |
+| **[[Actions Engine]]** | The YAML-driven action/condition/target system |
+| **[[Item Providers]]** | Cross-plugin item resolution (Oraxen, Nexo, ItemsAdder) |
+| **[[Menus and GUIs]]** | Building paged inventory menus |
+| **[[Compat and NMS]]** | Writing version-independent code |
+| **[[Hooks]]** | Vault, WorldGuard, MythicMobs, Citizens, Nexo |
+| **[[Events]]** | Custom events Codex fires |
+| **[[Utilities]]** | The `*UT` helper classes |
 
-debug: false
-removeBoatOnExit: true
+---
 
-unstuck:
-  cooldown: 30
-  warmup: 5
-```
+## Quick start
+
+1. Download Codex and drop it in `plugins/`.
+2. Start the server once to generate `plugins/Codex/config.yml`.
+3. Install the plugins that depend on Codex (Fabled, Divinity, …).
+
+Codex loads at server **startup** (before worlds load), because dependent plugins need its
+compatibility layer available very early. See [[Installation]] for details.
+
+## A note on the name
+
+Codex was previously called **ProMCCore**. It still declares `provides: ProMCCore`, so plugins that
+depend on the old name continue to resolve it. If you are migrating, remove the old `ProMCCore.jar`
+— running both will cause duplicate class conflicts.
+
+## Contributing
+
+Source lives at [magemonkeystudio/codex](https://github.com/magemonkeystudio/codex). Issues and pull
+requests are welcome.
+
+<a href="https://github.com/magemonkeystudio/codex/graphs/contributors">
+<img src="https://contrib.rocks/image?repo=magemonkeystudio/codex" />
+</a>
