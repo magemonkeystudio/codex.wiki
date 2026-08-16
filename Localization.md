@@ -129,6 +129,10 @@ Codex:
 | `prefix` | Boolean; only has effect in `CHAT` mode |
 | `fadeIn` / `stay` / `fadeOut` | Title timings, in ticks — a `stay` below 0 is coerced to 10000 |
 
+> ⚠️ **Here the timing flags are camelCase** — `~fadeIn:`, `~fadeOut:`. The [[Actions Engine]] uses
+> identical-looking `~flag: value;` syntax but a different parser that requires them **lowercase**
+> (`~fadein:`, `~fadeout:`). Copying a line between the two will silently drop the timings.
+
 ## World names
 
 World display names are configured in `config.yml` rather than the language file, since they are
