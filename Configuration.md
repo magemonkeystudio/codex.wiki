@@ -1,6 +1,6 @@
 # Configuration
 
-Codex's main config lives at `plugins/Codex/config.yml`. Reload it in-game with `/codex reload`
+Codex's main config lives at `plugins/CodexCore/config.yml`. Reload it in-game with `/codex reload`
 (see [[Commands]]).
 
 ## Full default file
@@ -46,13 +46,19 @@ action-bar-legacy: false
 
 ## `core`
 
-### `core.lang`
-Language file to load from `plugins/Codex/lang/`. Ships with `en` and `cn`. See [[Localization]].
+### `core.lang` *(inert)*
+Auto-injected on first run, but **nothing reads it**. The value is parsed into a field that has no
+consumers.
+
+The key that actually selects the language file is `general.lang`, which is not in the shipped file
+and must be added by hand:
 
 ```yaml
-core:
+general:
   lang: en
 ```
+
+Ships with `en` and `cn`. See [[Localization]].
 
 ### `core.command-aliases`
 Comma-separated list of labels the main command registers under. The **first entry is the primary
@@ -180,6 +186,19 @@ Command automation. These have their own page: [[Join and Interact Commands]].
 /codex reload
 ```
 
-Requires `codex.admin`. Most keys apply immediately. Changes to `Features.chat-enabled` and
-`Features.scoreboards-enabled` register or unregister listeners and commands, so a full server
-restart is the safer option for those.
+Requires `codexcore.admin`.
+
+> ## ⚠️ `/codex reload` does not re-read `config.yml`
+>
+> On the engine, `reload()` only re-applies settings **already held in memory** — it rebuilds the
+> config template from the existing in-memory document and never re-reads the file from disk.
+>
+> **Edit `config.yml` and restart the server.** No key in this file takes effect from `/codex reload`
+> alone.
+>
+> (Child plugins built on Codex do a fuller reload, so `/fabled reload` and similar may behave
+> differently. This limitation is specific to the engine.)
+
+Even setting that aside, several keys are parsed once during startup and would need a restart
+regardless: `onJoin`, `onFirstJoin`, `onInteract`, and both `Features` toggles all bind listeners,
+tasks, and commands at enable time.

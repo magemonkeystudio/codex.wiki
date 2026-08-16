@@ -41,7 +41,7 @@ version compatibility, menus, hooks, an actions engine, item providers, and conf
 ## Quick start
 
 1. Download Codex and drop it in `plugins/`.
-2. Start the server once to generate `plugins/Codex/config.yml`.
+2. Start the server once to generate `plugins/CodexCore/config.yml`.
 3. Install the plugins that depend on Codex (Fabled, Divinity, …).
 
 Codex loads at server **startup** (before worlds load), because dependent plugins need its

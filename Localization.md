@@ -1,6 +1,6 @@
 # Localization
 
-Codex keeps its user-facing strings in language files under `plugins/Codex/lang/`.
+Codex keeps its user-facing strings in language files under `plugins/CodexCore/lang/`.
 
 ## Selecting a language
 

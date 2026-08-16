@@ -11,7 +11,7 @@
 ## Steps
 
 1. Download `Codex.jar` and place it in your server's `plugins/` folder.
-2. Start the server. Codex generates `plugins/Codex/config.yml` and its language files.
+2. Start the server. Codex generates `plugins/CodexCore/config.yml` and its language files.
 3. Stop the server, adjust [[Configuration]] to taste, and start again.
 4. Install the plugins that depend on Codex.
 
@@ -64,7 +64,7 @@ To migrate:
 
 1. Delete `ProMCCore.jar` from `plugins/`. **Do not run both** — they contain overlapping classes.
 2. Drop in `Codex.jar`.
-3. Codex uses its own data folder, `plugins/Codex/`. Your old `plugins/ProMCCore/` folder is not read
+3. Codex uses its own data folder, `plugins/CodexCore/`. Your old `plugins/ProMCCore/` folder is not read
    or migrated automatically; copy settings across by hand using [[Configuration]] as a reference.
 
 Note that the old `/corereload` command no longer exists. Use `/codex reload` — see [[Commands]].
